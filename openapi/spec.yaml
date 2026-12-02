@@ -866,7 +866,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - url
@@ -890,7 +896,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - workspace_id
@@ -917,7 +929,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - routing_key_secret_name
@@ -6331,7 +6349,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - url
@@ -6355,7 +6379,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - workspace_id
@@ -6382,7 +6412,13 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 10000
-                    description: Instructions for Loop to format content sent to this destination
+                    description:
+                      Formatting instructions for Loop to use when generating
+                      notifications for [custom scheduled
+                      tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                      These instructions do not affect the notification format
+                      for log alerts, Pattern alerts, environment alerts, Digest
+                      reports, or time window alerts that do not use Loop.
                 required:
                   - type
                   - routing_key_secret_name
@@ -6633,7 +6669,13 @@ components:
               type: string
               minLength: 1
               maxLength: 10000
-              description: Instructions for Loop to format content sent to this destination
+              description:
+                Formatting instructions for Loop to use when generating
+                notifications for [custom scheduled
+                tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                These instructions do not affect the notification format for log
+                alerts, Pattern alerts, environment alerts, Digest reports, or
+                time window alerts that do not use Loop.
           required:
             - type
             - workspace_id
@@ -6769,7 +6811,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -6793,7 +6842,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -6820,7 +6876,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
@@ -7094,7 +7157,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -7118,7 +7188,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -7145,7 +7222,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
@@ -7277,7 +7361,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -7301,7 +7392,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -7328,7 +7426,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
@@ -7602,7 +7707,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -7626,7 +7738,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -7653,7 +7772,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
@@ -7770,7 +7896,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -7794,7 +7927,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -7821,7 +7961,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
@@ -8095,7 +8242,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - url
@@ -8119,7 +8273,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - workspace_id
@@ -8146,7 +8307,14 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 10000
-                          description: Instructions for Loop to format content sent to this destination
+                          description:
+                            Formatting instructions for Loop to use when generating
+                            notifications for [custom scheduled
+                            tasks](https://docs.braintrust.dev/loop/automations#create-a-loop-automation).
+                            These instructions do not affect the notification
+                            format for log alerts, Pattern alerts, environment
+                            alerts, Digest reports, or time window alerts that
+                            do not use Loop.
                       required:
                         - type
                         - routing_key_secret_name
