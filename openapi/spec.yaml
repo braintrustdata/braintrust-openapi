@@ -966,6 +966,9 @@ components:
                 type: string
                 format: uuid
                 description: The project MCP server that reads this source.
+              disabled:
+                type: boolean
+                description: Whether Patterns skips this source. Unset means enabled.
               instructions:
                 type:
                   - string
@@ -977,10 +980,10 @@ components:
             required:
               - type
               - mcp_server_id
-          maxItems: 10
           description:
             Sources outside Braintrust that Patterns reads alongside this
-            project's logs, each through a project MCP server.
+            project's logs, each through a project MCP server. Up to 10 sources
+            can be enabled.
         pattern_excluded_categories:
           type:
             - array
@@ -6246,6 +6249,20 @@ components:
           properties:
             preprocessor:
               $ref: "#/components/schemas/SavedPreprocessorId"
+            classification:
+              type: object
+              properties:
+                daily_target_usd:
+                  type: number
+                  minimum: 0
+                  description:
+                    Dollars a day to aim for when answering pattern questions on new
+                    traces. Sets the sampling rate; not a hard cap
+              required:
+                - daily_target_usd
+              description:
+                Answer pattern questions on new traces as they are logged. Off when
+                unset.
           description: Settings of the Patterns automation
         actions:
           type: array
@@ -9544,6 +9561,14 @@ components:
                             - quickjs
                         version:
                           type: string
+                        sdk_major_version:
+                          anyOf:
+                            - type: number
+                              enum:
+                                - 3
+                            - type: number
+                              enum:
+                                - 4
                       required:
                         - runtime
                         - version
@@ -10030,6 +10055,14 @@ components:
                             - quickjs
                         version:
                           type: string
+                        sdk_major_version:
+                          anyOf:
+                            - type: number
+                              enum:
+                                - 3
+                            - type: number
+                              enum:
+                                - 4
                       required:
                         - runtime
                         - version
@@ -10392,6 +10425,11 @@ components:
           description: A label identifying the caller, used to attribute usage
         input:
           description: Argument to the function, which can be any JSON serializable value
+        input_is_row:
+          type: boolean
+          description:
+            Whether classifier input is a scorer row with input, output,
+            expected, and metadata fields, rather than an arbitrary JSON value.
         expected:
           description: The expected output of the function
         metadata:
@@ -10531,6 +10569,16 @@ components:
                   type:
                     - string
                     - "null"
+                targetInterval:
+                  anyOf:
+                    - type: string
+                      enum:
+                        - day
+                        - week
+                    - type: integer
+                      exclusiveMinimum: 0
+                      maximum: 604800
+                    - type: "null"
                 tzUTC:
                   type:
                     - boolean
@@ -12360,6 +12408,14 @@ components:
                     - quickjs
                 version:
                   type: string
+                sdk_major_version:
+                  anyOf:
+                    - type: number
+                      enum:
+                        - 3
+                    - type: number
+                      enum:
+                        - 4
               required:
                 - runtime
                 - version
