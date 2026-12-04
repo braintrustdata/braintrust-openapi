@@ -594,6 +594,17 @@ components:
       type: string
       format: uuid
       description: The id of the object the environment variable is scoped for
+    EnvVarSecretCategory:
+      type: string
+      enum:
+        - env_var
+        - ai_provider
+        - sandbox_provider
+        - automation_integration
+      description: "The category of the secret: env_var for regular environment
+        variables, ai_provider for AI provider API keys, sandbox_provider for
+        sandbox provider credentials, automation_integration for automation
+        delivery credentials"
     FunctionTypeEnum:
       type: string
       enum:
@@ -888,7 +899,9 @@ components:
                     description: The Slack workspace ID to post to
                   channel:
                     type: string
-                    description: The Slack channel ID to post to
+                    description:
+                      The Slack channel ID or resolved Slack member ID for a direct
+                      message
                   message_template:
                     type: string
                     description: Custom message template for the alert
@@ -2279,6 +2292,19 @@ components:
                 - "null"
               additionalProperties: {}
               description: BTQL filter payload used to evaluate a subset of a linked dataset.
+            remote_eval_parameters:
+              type:
+                - object
+                - "null"
+              additionalProperties: {}
+              description:
+                Parameter values submitted by the UI for this remote-eval
+                experiment.
+            remote_eval_parameters_project_id:
+              type:
+                - string
+                - "null"
+              format: uuid
           additionalProperties: {}
           description: Braintrust-controlled metadata about the experiment.
         parameters_id:
@@ -2380,6 +2406,19 @@ components:
                 - "null"
               additionalProperties: {}
               description: BTQL filter payload used to evaluate a subset of a linked dataset.
+            remote_eval_parameters:
+              type:
+                - object
+                - "null"
+              additionalProperties: {}
+              description:
+                Parameter values submitted by the UI for this remote-eval
+                experiment.
+            remote_eval_parameters_project_id:
+              type:
+                - string
+                - "null"
+              format: uuid
           additionalProperties: {}
           description: Braintrust-controlled metadata about the experiment.
         parameters_id:
@@ -2478,6 +2517,19 @@ components:
                 - "null"
               additionalProperties: {}
               description: BTQL filter payload used to evaluate a subset of a linked dataset.
+            remote_eval_parameters:
+              type:
+                - object
+                - "null"
+              additionalProperties: {}
+              description:
+                Parameter values submitted by the UI for this remote-eval
+                experiment.
+            remote_eval_parameters_project_id:
+              type:
+                - string
+                - "null"
+              format: uuid
           additionalProperties: {}
           description: Braintrust-controlled metadata about the experiment.
         parameters_id:
@@ -4635,6 +4687,10 @@ components:
           properties:
             use_cache:
               type: boolean
+            reasoning_mode:
+              type: string
+              enum:
+                - between_tools
             reasoning_enabled:
               type: boolean
             reasoning_budget:
@@ -4736,6 +4792,10 @@ components:
           properties:
             use_cache:
               type: boolean
+            reasoning_mode:
+              type: string
+              enum:
+                - between_tools
             reasoning_enabled:
               type: boolean
             reasoning_budget:
@@ -4764,6 +4824,10 @@ components:
           properties:
             use_cache:
               type: boolean
+            reasoning_mode:
+              type: string
+              enum:
+                - between_tools
             reasoning_enabled:
               type: boolean
             reasoning_budget:
@@ -4782,6 +4846,10 @@ components:
           properties:
             use_cache:
               type: boolean
+            reasoning_mode:
+              type: string
+              enum:
+                - between_tools
             reasoning_enabled:
               type: boolean
             reasoning_budget:
@@ -4796,6 +4864,10 @@ components:
           properties:
             use_cache:
               type: boolean
+            reasoning_mode:
+              type: string
+              enum:
+                - between_tools
             reasoning_enabled:
               type: boolean
             reasoning_budget:
@@ -6371,7 +6443,9 @@ components:
                     description: The Slack workspace ID to post to
                   channel:
                     type: string
-                    description: The Slack channel ID to post to
+                    description:
+                      The Slack channel ID or resolved Slack member ID for a direct
+                      message
                   message_template:
                     type: string
                     description: Custom message template for the alert
@@ -6661,7 +6735,9 @@ components:
               description: The Slack workspace ID to post to
             channel:
               type: string
-              description: The Slack channel ID to post to
+              description:
+                The Slack channel ID or resolved Slack member ID for a direct
+                message
             message_template:
               type: string
               description: Custom message template for the alert
@@ -6834,7 +6910,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -7180,7 +7258,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -7384,7 +7464,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -7730,7 +7812,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -7919,7 +8003,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -8265,7 +8351,9 @@ components:
                           description: The Slack workspace ID to post to
                         channel:
                           type: string
-                          description: The Slack channel ID to post to
+                          description:
+                            The Slack channel ID or resolved Slack member ID for a direct
+                            message
                         message_template:
                           type: string
                           description: Custom message template for the alert
@@ -10692,6 +10780,26 @@ components:
             - array
             - "null"
           items: {}
+    QuickFilterRef:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - quick_filter
+        id:
+          type: string
+          format: uuid
+      required:
+        - type
+        - id
+    ViewControl:
+      oneOf:
+        - $ref: "#/components/schemas/QuickFilterRef"
+      discriminator:
+        propertyName: type
+        mapping:
+          quick_filter: "#/components/schemas/QuickFilterRef"
     ViewData:
       type:
         - object
@@ -10700,6 +10808,12 @@ components:
         search:
           $ref: "#/components/schemas/ViewDataSearch"
         custom_charts: {}
+        controls:
+          type:
+            - array
+            - "null"
+          items:
+            $ref: "#/components/schemas/ViewControl"
       description: The view definition
     ViewOptions:
       anyOf:
@@ -10951,6 +11065,7 @@ components:
               enum:
                 - traces
                 - spans
+                - sessions
                 - logs
                 - topics
                 - null
@@ -13599,16 +13714,26 @@ components:
     EnvVarObjectType:
       schema:
         $ref: "#/components/schemas/EnvVarObjectType"
-      required: false
+      required: true
       description: The type of the object the environment variable is scoped for
       name: object_type
       in: query
     EnvVarObjectId:
       schema:
         $ref: "#/components/schemas/EnvVarObjectId"
-      required: false
+      required: true
       description: The id of the object the environment variable is scoped for
       name: object_id
+      in: query
+    EnvVarSecretCategory:
+      schema:
+        $ref: "#/components/schemas/EnvVarSecretCategory"
+      required: false
+      description: "The category of the secret: env_var for regular environment
+        variables, ai_provider for AI provider API keys, sandbox_provider for
+        sandbox provider credentials, automation_integration for automation
+        delivery credentials"
+      name: secret_category
       in: query
 paths:
   /v1/project:
@@ -22728,9 +22853,7 @@ paths:
                   type: string
                   description: The name of the environment variable
                 value:
-                  type:
-                    - string
-                    - "null"
+                  type: string
                   description: The value of the environment variable. Will be encrypted at rest.
                 metadata:
                   type:
@@ -22747,10 +22870,24 @@ paths:
                   description:
                     Optional classification for the secret (for example, the AI
                     provider name)
+                secret_category:
+                  type: string
+                  enum:
+                    - env_var
+                    - ai_provider
+                    - sandbox_provider
+                    - automation_integration
+                  default: env_var
+                  description:
+                    "The category of the secret: env_var for regular environment
+                    variables, ai_provider for AI provider API keys,
+                    sandbox_provider for sandbox provider credentials,
+                    automation_integration for automation delivery credentials"
               required:
                 - object_type
                 - object_id
                 - name
+                - value
       responses:
         "200":
           description: Returns the new env var object
@@ -22842,9 +22979,7 @@ paths:
                   type: string
                   description: The name of the environment variable
                 value:
-                  type:
-                    - string
-                    - "null"
+                  type: string
                   description: The value of the environment variable. Will be encrypted at rest.
                 metadata:
                   type:
@@ -22861,10 +22996,24 @@ paths:
                   description:
                     Optional classification for the secret (for example, the AI
                     provider name)
+                secret_category:
+                  type: string
+                  enum:
+                    - env_var
+                    - ai_provider
+                    - sandbox_provider
+                    - automation_integration
+                  default: env_var
+                  description:
+                    "The category of the secret: env_var for regular environment
+                    variables, ai_provider for AI provider API keys,
+                    sandbox_provider for sandbox provider credentials,
+                    automation_integration for automation delivery credentials"
               required:
                 - object_type
                 - object_id
                 - name
+                - value
       responses:
         "200":
           description: Returns the new env var object
@@ -22937,6 +23086,7 @@ paths:
         - $ref: "#/components/parameters/EnvVarName"
         - $ref: "#/components/parameters/EnvVarObjectType"
         - $ref: "#/components/parameters/EnvVarObjectId"
+        - $ref: "#/components/parameters/EnvVarSecretCategory"
       responses:
         "200":
           description: Returns a list of env var objects

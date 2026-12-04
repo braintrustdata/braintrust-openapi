@@ -658,6 +658,16 @@
         "format": "uuid",
         "description": "The id of the object the environment variable is scoped for"
       },
+      "EnvVarSecretCategory": {
+        "type": "string",
+        "enum": [
+          "env_var",
+          "ai_provider",
+          "sandbox_provider",
+          "automation_integration"
+        ],
+        "description": "The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials"
+      },
       "FunctionTypeEnum": {
         "type": "string",
         "enum": [
@@ -1013,7 +1023,7 @@
                     },
                     "channel": {
                       "type": "string",
-                      "description": "The Slack channel ID to post to"
+                      "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                     },
                     "message_template": {
                       "type": "string",
@@ -2487,6 +2497,21 @@
                 ],
                 "additionalProperties": {},
                 "description": "BTQL filter payload used to evaluate a subset of a linked dataset."
+              },
+              "remote_eval_parameters": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {},
+                "description": "Parameter values submitted by the UI for this remote-eval experiment."
+              },
+              "remote_eval_parameters_project_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "additionalProperties": {},
@@ -2607,6 +2632,21 @@
                 ],
                 "additionalProperties": {},
                 "description": "BTQL filter payload used to evaluate a subset of a linked dataset."
+              },
+              "remote_eval_parameters": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {},
+                "description": "Parameter values submitted by the UI for this remote-eval experiment."
+              },
+              "remote_eval_parameters_project_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "additionalProperties": {},
@@ -2720,6 +2760,21 @@
                 ],
                 "additionalProperties": {},
                 "description": "BTQL filter payload used to evaluate a subset of a linked dataset."
+              },
+              "remote_eval_parameters": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {},
+                "description": "Parameter values submitted by the UI for this remote-eval experiment."
+              },
+              "remote_eval_parameters_project_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "additionalProperties": {},
@@ -5235,6 +5290,12 @@
               "use_cache": {
                 "type": "boolean"
               },
+              "reasoning_mode": {
+                "type": "string",
+                "enum": [
+                  "between_tools"
+                ]
+              },
               "reasoning_enabled": {
                 "type": "boolean"
               },
@@ -5394,6 +5455,12 @@
               "use_cache": {
                 "type": "boolean"
               },
+              "reasoning_mode": {
+                "type": "string",
+                "enum": [
+                  "between_tools"
+                ]
+              },
               "reasoning_enabled": {
                 "type": "boolean"
               },
@@ -5436,6 +5503,12 @@
               "use_cache": {
                 "type": "boolean"
               },
+              "reasoning_mode": {
+                "type": "string",
+                "enum": [
+                  "between_tools"
+                ]
+              },
               "reasoning_enabled": {
                 "type": "boolean"
               },
@@ -5464,6 +5537,12 @@
               "use_cache": {
                 "type": "boolean"
               },
+              "reasoning_mode": {
+                "type": "string",
+                "enum": [
+                  "between_tools"
+                ]
+              },
               "reasoning_enabled": {
                 "type": "boolean"
               },
@@ -5485,6 +5564,12 @@
             "properties": {
               "use_cache": {
                 "type": "boolean"
+              },
+              "reasoning_mode": {
+                "type": "string",
+                "enum": [
+                  "between_tools"
+                ]
               },
               "reasoning_enabled": {
                 "type": "boolean"
@@ -7488,7 +7573,7 @@
                     },
                     "channel": {
                       "type": "string",
-                      "description": "The Slack channel ID to post to"
+                      "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                     },
                     "message_template": {
                       "type": "string",
@@ -7904,7 +7989,7 @@
               },
               "channel": {
                 "type": "string",
-                "description": "The Slack channel ID to post to"
+                "description": "The Slack channel ID or resolved Slack member ID for a direct message"
               },
               "message_template": {
                 "type": "string",
@@ -8102,7 +8187,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -8543,7 +8628,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -8785,7 +8870,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -9226,7 +9311,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -9450,7 +9535,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -9891,7 +9976,7 @@
                           },
                           "channel": {
                             "type": "string",
-                            "description": "The Slack channel ID to post to"
+                            "description": "The Slack channel ID or resolved Slack member ID for a direct message"
                           },
                           "message_template": {
                             "type": "string",
@@ -13362,6 +13447,38 @@
           }
         }
       },
+      "QuickFilterRef": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "quick_filter"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "ViewControl": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/QuickFilterRef"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "quick_filter": "#/components/schemas/QuickFilterRef"
+          }
+        }
+      },
       "ViewData": {
         "type": [
           "object",
@@ -13371,7 +13488,16 @@
           "search": {
             "$ref": "#/components/schemas/ViewDataSearch"
           },
-          "custom_charts": {}
+          "custom_charts": {},
+          "controls": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ViewControl"
+            }
+          }
         },
         "description": "The view definition"
       },
@@ -13747,6 +13873,7 @@
                 "enum": [
                   "traces",
                   "spans",
+                  "sessions",
                   "logs",
                   "topics",
                   null
@@ -17042,7 +17169,7 @@
         "schema": {
           "$ref": "#/components/schemas/EnvVarObjectType"
         },
-        "required": false,
+        "required": true,
         "description": "The type of the object the environment variable is scoped for",
         "name": "object_type",
         "in": "query"
@@ -17051,9 +17178,18 @@
         "schema": {
           "$ref": "#/components/schemas/EnvVarObjectId"
         },
-        "required": false,
+        "required": true,
         "description": "The id of the object the environment variable is scoped for",
         "name": "object_id",
+        "in": "query"
+      },
+      "EnvVarSecretCategory": {
+        "schema": {
+          "$ref": "#/components/schemas/EnvVarSecretCategory"
+        },
+        "required": false,
+        "description": "The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials",
+        "name": "secret_category",
         "in": "query"
       }
     }
@@ -31022,10 +31158,7 @@
                     "description": "The name of the environment variable"
                   },
                   "value": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": "string",
                     "description": "The value of the environment variable. Will be encrypted at rest."
                   },
                   "metadata": {
@@ -31042,12 +31175,24 @@
                       "null"
                     ],
                     "description": "Optional classification for the secret (for example, the AI provider name)"
+                  },
+                  "secret_category": {
+                    "type": "string",
+                    "enum": [
+                      "env_var",
+                      "ai_provider",
+                      "sandbox_provider",
+                      "automation_integration"
+                    ],
+                    "default": "env_var",
+                    "description": "The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials"
                   }
                 },
                 "required": [
                   "object_type",
                   "object_id",
-                  "name"
+                  "name",
+                  "value"
                 ]
               }
             }
@@ -31179,10 +31324,7 @@
                     "description": "The name of the environment variable"
                   },
                   "value": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": "string",
                     "description": "The value of the environment variable. Will be encrypted at rest."
                   },
                   "metadata": {
@@ -31199,12 +31341,24 @@
                       "null"
                     ],
                     "description": "Optional classification for the secret (for example, the AI provider name)"
+                  },
+                  "secret_category": {
+                    "type": "string",
+                    "enum": [
+                      "env_var",
+                      "ai_provider",
+                      "sandbox_provider",
+                      "automation_integration"
+                    ],
+                    "default": "env_var",
+                    "description": "The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials"
                   }
                 },
                 "required": [
                   "object_type",
                   "object_id",
-                  "name"
+                  "name",
+                  "value"
                 ]
               }
             }
@@ -31323,6 +31477,9 @@
           },
           {
             "$ref": "#/components/parameters/EnvVarObjectId"
+          },
+          {
+            "$ref": "#/components/parameters/EnvVarSecretCategory"
           }
         ],
         "responses": {
