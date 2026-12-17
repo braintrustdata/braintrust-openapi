@@ -16885,6 +16885,1195 @@
           "task",
           "scores"
         ]
+      },
+      "ExtendedSavedFunctionId": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "function"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string",
+                "description": "The version of the function"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "title": "function"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "global"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "function_type": {
+                "$ref": "#/components/schemas/FunctionTypeEnum"
+              }
+            },
+            "required": [
+              "type",
+              "name"
+            ],
+            "title": "global"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "slug"
+                ]
+              },
+              "project_id": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "project_id",
+              "slug"
+            ]
+          }
+        ]
+      },
+      "FunctionValidationReport": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "validated_scopes": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "request_schema"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "model_catalog_constraints"
+                  ]
+                }
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "number"
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "valid",
+                    "invalid"
+                  ]
+                },
+                "issues": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        }
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "blocking": {
+                        "type": "boolean"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "value": {},
+                      "suggestion": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "enum": [
+                                  "remove"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "action"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "enum": [
+                                  "set"
+                                ]
+                              },
+                              "value": {}
+                            },
+                            "required": [
+                              "action"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "path",
+                      "message",
+                      "blocking"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "index",
+                "outcome",
+                "issues"
+              ]
+            }
+          }
+        },
+        "required": [
+          "valid",
+          "validated_scopes",
+          "results"
+        ]
+      },
+      "InsertFunction": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the project that the prompt belongs under"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name of the prompt"
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique identifier for the prompt"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Textual description of the prompt"
+          },
+          "prompt_data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "prompt": {
+                "$ref": "#/components/schemas/PromptBlockDataNullish"
+              },
+              "options": {
+                "$ref": "#/components/schemas/PromptOptionsNullish"
+              },
+              "parser": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "llm_classifier"
+                    ]
+                  },
+                  "use_cot": {
+                    "type": "boolean"
+                  },
+                  "choice_scores": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "description": "Map of choices to scores (0-1). Used by scorers."
+                  },
+                  "choice": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of valid choices without score mapping. Used by classifiers that deposit output to tags."
+                  },
+                  "allow_no_match": {
+                    "type": "boolean",
+                    "description": "If true, adds a 'No match' option. When selected, no tag is deposited."
+                  },
+                  "allow_skip": {
+                    "type": "boolean",
+                    "description": "If true, adds a 'Skip' option. When selected, the scorer returns null."
+                  }
+                },
+                "required": [
+                  "type",
+                  "use_cot"
+                ]
+              },
+              "preprocessor": {
+                "$ref": "#/components/schemas/PreprocessorId"
+              },
+              "tool_functions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/ExtendedSavedFunctionId"
+                }
+              },
+              "template_format": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "mustache",
+                  "nunjucks",
+                  "none",
+                  null
+                ]
+              },
+              "mcp": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "id"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "is_disabled": {
+                          "type": "boolean"
+                        },
+                        "enabled_tools": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "If omitted, all tools are enabled"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ],
+                      "title": "MCP server id. This is used for project-level MCP server definitions."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "url"
+                          ]
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "is_disabled": {
+                          "type": "boolean"
+                        },
+                        "enabled_tools": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "If omitted, all tools are enabled"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "url"
+                      ],
+                      "title": "MCP server url. This is used for inline definitions of MCP servers."
+                    }
+                  ]
+                }
+              },
+              "origin": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "prompt_id": {
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "type": "string"
+                  },
+                  "prompt_version": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of tags for the prompt"
+          },
+          "function_type": {
+            "$ref": "#/components/schemas/FunctionTypeEnumNullish"
+          },
+          "function_data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "prompt"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "title": "prompt"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "code"
+                    ]
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "bundle"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ]
+                          },
+                          {
+                            "$ref": "#/components/schemas/CodeBundle"
+                          }
+                        ],
+                        "title": "bundle"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "inline"
+                            ]
+                          },
+                          "runtime_context": {
+                            "type": "object",
+                            "properties": {
+                              "runtime": {
+                                "type": "string",
+                                "enum": [
+                                  "node",
+                                  "python",
+                                  "browser",
+                                  "quickjs"
+                                ]
+                              },
+                              "version": {
+                                "type": "string"
+                              },
+                              "sdk_major_version": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "enum": [
+                                      3
+                                    ]
+                                  },
+                                  {
+                                    "type": "number",
+                                    "enum": [
+                                      4
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "runtime",
+                              "version"
+                            ]
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "code_hash": {
+                            "type": "string",
+                            "description": "SHA256 hash of the code, computed at save time"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "runtime_context",
+                          "code"
+                        ],
+                        "title": "inline"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "data"
+                ],
+                "title": "code"
+              },
+              {
+                "$ref": "#/components/schemas/GraphData"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "remote_eval"
+                    ]
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "eval_name": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "parameters_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The version (transaction ID) of the parameters being used"
+                  }
+                },
+                "required": [
+                  "type",
+                  "endpoint",
+                  "eval_name",
+                  "parameters"
+                ],
+                "description": "A remote eval to run",
+                "title": "remote_eval"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "global"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "function_type": {
+                    "$ref": "#/components/schemas/FunctionTypeEnum"
+                  },
+                  "config": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {},
+                    "description": "Configuration options to pass to the global function (e.g., for preprocessor customization)"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "title": "global"
+              },
+              {
+                "$ref": "#/components/schemas/FacetData"
+              },
+              {
+                "$ref": "#/components/schemas/BatchedFacetData"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "parameters"
+                    ]
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "The parameters data"
+                  },
+                  "__schema": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "object"
+                        ]
+                      },
+                      "properties": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "properties"
+                    ],
+                    "description": "JSON Schema format for parameters"
+                  }
+                },
+                "required": [
+                  "type",
+                  "data",
+                  "__schema"
+                ],
+                "title": "parameters"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TopicMapData"
+                  },
+                  {
+                    "title": "topic_map"
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "conversation"
+                    ]
+                  },
+                  "config": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "initiator": {
+                            "type": "string",
+                            "enum": [
+                              "agent",
+                              "simulated_user"
+                            ],
+                            "default": "agent",
+                            "description": "Who speaks first in the conversation"
+                          },
+                          "timeout_seconds": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 3600,
+                            "default": 600,
+                            "description": "Maximum conversation duration in seconds"
+                          },
+                          "modality": {
+                            "type": "string",
+                            "enum": [
+                              "voice"
+                            ],
+                            "default": "voice"
+                          },
+                          "agent": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "livekit"
+                                    ]
+                                  },
+                                  "server_url": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "The WebSocket URL of the LiveKit project hosting the agent"
+                                  },
+                                  "agent_name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "The name of the LiveKit agent to dispatch"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "server_url",
+                                  "agent_name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "websocket"
+                                    ]
+                                  },
+                                  "authentication": {
+                                    "type": "string",
+                                    "enum": [
+                                      "none",
+                                      "basic"
+                                    ]
+                                  },
+                                  "credentials_secret": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "server_url": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "server_url"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "phone"
+                                    ]
+                                  },
+                                  "phone_number": {
+                                    "type": "string",
+                                    "pattern": "^\\+[1-9]\\d{7,14}$"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "phone_number"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "sip"
+                                    ]
+                                  },
+                                  "uri": {
+                                    "type": "string",
+                                    "pattern": "^sips?:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "uri"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "agent"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "initiator": {
+                            "type": "string",
+                            "enum": [
+                              "agent",
+                              "simulated_user"
+                            ],
+                            "default": "agent",
+                            "description": "Who speaks first in the conversation"
+                          },
+                          "timeout_seconds": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 3600,
+                            "default": 600,
+                            "description": "Maximum conversation duration in seconds"
+                          },
+                          "modality": {
+                            "type": "string",
+                            "enum": [
+                              "text"
+                            ]
+                          },
+                          "agent": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "livekit"
+                                    ]
+                                  },
+                                  "server_url": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "The WebSocket URL of the LiveKit project hosting the agent"
+                                  },
+                                  "agent_name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "The name of the LiveKit agent to dispatch"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "server_url",
+                                  "agent_name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "acp"
+                                    ]
+                                  },
+                                  "command": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Executable for the ACP agent subprocess, communicating over stdio"
+                                  },
+                                  "args": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "default": [],
+                                    "description": "Arguments passed to the executable without shell interpretation"
+                                  },
+                                  "cwd": {
+                                    "type": "string",
+                                    "pattern": "^(?:[/]|[A-Za-z]:[\\\\/]|\\\\\\\\)",
+                                    "description": "Absolute working directory for the ACP session on the execution host"
+                                  },
+                                  "permissions": {
+                                    "type": "string",
+                                    "enum": [
+                                      "deny"
+                                    ],
+                                    "default": "deny",
+                                    "description": "Deny ACP permission requests; this does not sandbox the subprocess"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "command",
+                                  "cwd"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "modality",
+                          "agent"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false,
+                "description": "A task function that runs a conversation between an agent and a simulated user.",
+                "title": "conversation"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TopicMapData"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {}
+                  }
+                ]
+              }
+            ]
+          },
+          "origin": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "object_type": {
+                "$ref": "#/components/schemas/AclObjectType"
+              },
+              "object_id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Id of the object the function is originating from"
+              },
+              "internal": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "If true, the function was created for use by another Braintrust object and is hidden from function lists in the Braintrust UI."
+              }
+            },
+            "required": [
+              "object_type",
+              "object_id"
+            ]
+          },
+          "function_schema": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "parameters": {},
+              "returns": {}
+            },
+            "description": "JSON schema for the function's parameters and return type"
+          },
+          "if_exists": {
+            "type": "string",
+            "enum": [
+              "error",
+              "ignore",
+              "replace"
+            ]
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {},
+            "description": "User-controlled metadata about the prompt"
+          },
+          "environments": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slug"
+              ]
+            },
+            "maxItems": 10
+          },
+          "topic_map_bundle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topic_map_report": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "name",
+          "slug",
+          "function_data"
+        ]
+      },
+      "InsertFunctionsRequest": {
+        "type": "object",
+        "properties": {
+          "functions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InsertFunction"
+            }
+          }
+        },
+        "required": [
+          "functions"
+        ]
+      },
+      "InsertFunctionsResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "success"
+            ]
+          },
+          "xact_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "found_existing": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "project_id",
+                "slug",
+                "found_existing"
+              ]
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "number"
+                },
+                "issues": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        }
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "blocking": {
+                        "type": "boolean"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "value": {},
+                      "suggestion": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "enum": [
+                                  "remove"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "action"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "enum": [
+                                  "set"
+                                ]
+                              },
+                              "value": {}
+                            },
+                            "required": [
+                              "action"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "path",
+                      "message",
+                      "blocking"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "index",
+                "issues"
+              ]
+            }
+          }
+        },
+        "required": [
+          "status",
+          "xact_id",
+          "functions"
+        ]
       }
     },
     "parameters": {
@@ -35895,6 +37084,125 @@
                   "type": "string",
                   "description": "Server-sent events returned when stream is true."
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/insert-functions": {
+      "post": {
+        "operationId": "insertFunctions",
+        "tags": [
+          "Function"
+        ],
+        "summary": "Insert functions",
+        "description": "Insert functions together, resolving tool slug references within the request.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InsertFunctionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The saved functions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsertFunctionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was unacceptable, often due to missing a required parameter",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "No valid API key provided",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "The API key doesn’t have permissions to perform the request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "The function definitions failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FunctionValidationReport"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests hit the API too quickly. We recommend an exponential backoff of your requests",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on Braintrust's end. (These are rare.)",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {}
               }
             }
           }
